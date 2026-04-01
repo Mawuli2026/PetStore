@@ -362,3 +362,270 @@ select.invalid {
     color: red;
     size: 10px;
 }
+
+.application-page,
+.thank-you-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 1.25rem;
+    box-sizing: border-box;
+}
+
+.application-page {
+    position: relative;
+}
+
+.application-page::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 260px;
+    background:
+        radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 42%),
+        radial-gradient(circle at top right, rgba(249, 115, 22, 0.18), transparent 40%),
+        linear-gradient(135deg, #fffdf7 0%, #f4fbf8 48%, #eef8ff 100%);
+    border-radius: 28px;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.application-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+.application-kicker {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #0f766e;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.application-header,
+.thank-you-card {
+    text-align: center;
+}
+
+.application-header {
+    padding: 2.5rem 1rem 1.5rem 1rem;
+}
+
+.application-header h1 {
+    margin: 1rem 0 0.75rem 0;
+    font-size: clamp(2.6rem, 5vw, 4.3rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #172554;
+}
+
+.application-header p,
+.thank-you-card p {
+    color: #4b5563;
+}
+
+.application-header p {
+    margin: 0 auto;
+    max-width: 650px;
+    font-size: 1.1rem;
+}
+
+.application-shell {
+    display: grid;
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.application-side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.application-side-card,
+.application-form-card,
+.thank-you-card {
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.application-side-card h2,
+.application-side-card h3,
+.application-form-heading h2 {
+    margin-top: 0;
+    color: #172554;
+}
+
+.application-side-card p,
+.application-form-heading p {
+    color: #475569;
+}
+
+.application-highlight-card {
+    background: linear-gradient(135deg, #172554 0%, #0f766e 100%);
+    color: #ffffff;
+}
+
+.application-highlight-card h3,
+.application-highlight-card p {
+    color: #ffffff;
+}
+
+.application-steps {
+    margin: 1rem 0 0 0;
+    padding-left: 1.1rem;
+    color: #334155;
+}
+
+.application-steps li + li {
+    margin-top: 0.75rem;
+}
+
+.application-form-heading {
+    margin-bottom: 1.5rem;
+}
+
+.application-summary {
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #9a3412;
+}
+
+.application-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.15rem;
+}
+
+.application-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.application-field label {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 0.96rem;
+}
+
+.application-form-card .form-control {
+    min-height: 54px;
+    border-radius: 16px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    padding: 0.9rem 1rem;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.application-form-card .form-control:focus {
+    border-color: #0f766e;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    outline: none;
+}
+
+.application-field-full {
+    grid-column: 1 / -1;
+}
+
+.application-textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.phone-input-group {
+    display: grid;
+    grid-template-columns: minmax(150px, 220px) 1fr;
+    gap: 0.75rem;
+}
+
+.phone-code-select {
+    min-width: 0;
+}
+
+.application-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    flex-wrap: wrap;
+}
+
+.secondary-button {
+    padding: 0.85rem 1.35rem;
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    color: #111827;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.secondary-button:hover {
+    background-color: #f8fafc;
+    transform: translateY(-1px);
+}
+
+.application-submit-button {
+    min-width: 150px;
+    padding: 0.9rem 1.5rem;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f766e 0%, #2563eb 100%);
+    box-shadow: 0 14px 26px rgba(37, 99, 235, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.application-submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 30px rgba(37, 99, 235, 0.28);
+    filter: saturate(1.05);
+}
+
+.application-form-card .validation-message {
+    font-size: 0.9rem;
+    color: #dc2626;
+}
+
+.thank-you-card {
+    max-width: 560px;
+    margin: 3rem auto 0 auto;
+}
+
+@media (max-width: 768px) {
+    .application-page::before {
+        height: 220px;
+    }
+
+    .application-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .application-header {
+        padding-top: 1.75rem;
+    }
+
+    .application-header h1 {
+        font-size: clamp(2rem, 10vw, 3rem);
+    }
+
+    .phone-input-group {
+        grid-template-columns: 1fr;
+    }
+}

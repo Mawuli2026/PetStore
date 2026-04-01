@@ -1,0 +1,225 @@
+@page "/application"
+@rendermode InteractiveServer
+
+@using PetStore.Models
+@inject NavigationManager Navigation
+@inject PetStore.Services.PetService PetService
+
+<PageTitle>Pet Application</PageTitle>
+
+<section class="application-page">
+    <div class="application-header">
+        <span class="application-kicker">Pet Care Journey</span>
+        <h1>Adopt, Foster, or Sponsor</h1>
+        <p>Complete the form below and we'll follow up with the next steps.</p>
+    </div>
+
+    <EditForm Model="application" OnValidSubmit="SubmitApplication" FormName="PetInterestApplicationForm">
+        <DataAnnotationsValidator />
+
+        <div class="application-shell">
+            <aside class="application-side-panel">
+                <div class="application-side-card">
+                    <h2>What happens next?</h2>
+                    <ul class="application-steps">
+                        <li>We review your interest and contact details.</li>
+                        <li>Our team reaches out with the next steps for the pet you selected.</li>
+                        <li>You get guidance tailored to adoption, fostering, or sponsorship.</li>
+                    </ul>
+                </div>
+
+                <div class="application-side-card application-highlight-card">
+                    <h3>Why this matters</h3>
+                    <p>Every form submission helps a pet move one step closer to a safer, happier future.</p>
+                </div>
+            </aside>
+
+            <div class="application-form-card">
+                <div class="application-form-heading">
+                    <h2>Your Details</h2>
+                    <p>Share a few details and we’ll take it from there.</p>
+                </div>
+
+                <ValidationSummary class="application-summary" />
+
+                <div class="application-grid">
+                    <div class="application-field application-field-full">
+                        <label for="petName">Pet</label>
+                        <InputText id="petName" class="form-control" @bind-Value="application.PetName" />
+                        <ValidationMessage For="@(() => application.PetName)" />
+                    </div>
+
+                    <div class="application-field">
+                        <label for="interestType">I'm interested in</label>
+                        <InputSelect id="interestType" class="form-control" @bind-Value="application.InterestType">
+                            <option value="">Select one</option>
+                            <option value="Adopt">Adopt</option>
+                            <option value="Foster">Foster</option>
+                            <option value="Sponsor">Sponsor</option>
+                        </InputSelect>
+                        <ValidationMessage For="@(() => application.InterestType)" />
+                    </div>
+
+                    <div class="application-field">
+                        <label for="firstName">First name</label>
+                        <InputText id="firstName" class="form-control" @bind-Value="application.FirstName" />
+                        <ValidationMessage For="@(() => application.FirstName)" />
+                    </div>
+
+                    <div class="application-field">
+                        <label for="lastName">Last name</label>
+                        <InputText id="lastName" class="form-control" @bind-Value="application.LastName" />
+                        <ValidationMessage For="@(() => application.LastName)" />
+                    </div>
+
+                    <div class="application-field">
+                        <label for="email">Email</label>
+                        <InputText id="email" class="form-control" @bind-Value="application.Email" />
+                        <ValidationMessage For="@(() => application.Email)" />
+                    </div>
+
+                    <div class="application-field">
+                        <label for="country">Country</label>
+                        <InputText id="country" class="form-control" @bind-Value="application.Country" />
+                        <ValidationMessage For="@(() => application.Country)" />
+                    </div>
+
+                    <div class="application-field application-field-full">
+                        <label for="phone">Phone number</label>
+                        <div class="phone-input-group">
+                            <InputSelect id="countryCode" class="form-control phone-code-select" @bind-Value="application.CountryCode">
+                                <option value="">Code</option>
+                                @foreach (var country in countryCodes)
+                                {
+                                    <option value="@country.Code">@country.Name (@country.Code)</option>
+                                }
+                            </InputSelect>
+
+                            <InputText id="phone" class="form-control" @bind-Value="application.PhoneNumber" placeholder="Enter phone number" />
+                        </div>
+                        <ValidationMessage For="@(() => application.CountryCode)" />
+                        <ValidationMessage For="@(() => application.PhoneNumber)" />
+                    </div>
+
+                    <div class="application-field application-field-full">
+                        <label for="message">Why are you interested?</label>
+                        <InputTextArea id="message" class="form-control application-textarea" @bind-Value="application.Message" />
+                        <ValidationMessage For="@(() => application.Message)" />
+                    </div>
+                </div>
+
+                <div class="application-actions">
+                    <button type="submit" class="help-button application-submit-button">Submit</button>
+                    <button type="button" class="secondary-button" @onclick="GoBack">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </EditForm>
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "petId")]
+    public string? PetId { get; set; }
+
+    [SupplyParameterFromQuery(Name = "interest")]
+    public string? Interest { get; set; }
+
+    private readonly PetInterestApplication application = new();
+    private readonly List<CountryCodeOption> countryCodes =
+    [
+        new("Argentina", "+54"),
+        new("Australia", "+61"),
+        new("Austria", "+43"),
+        new("Belgium", "+32"),
+        new("Brazil", "+55"),
+        new("Canada", "+1"),
+        new("China", "+86"),
+        new("Denmark", "+45"),
+        new("Egypt", "+20"),
+        new("Ethiopia", "+251"),
+        new("Finland", "+358"),
+        new("France", "+33"),
+        new("Ghana", "+233"),
+        new("Germany", "+49"),
+        new("Ireland", "+353"),
+        new("India", "+91"),
+        new("Italy", "+39"),
+        new("Japan", "+81"),
+        new("Kenya", "+254"),
+        new("Mexico", "+52"),
+        new("Morocco", "+212"),
+        new("Netherlands", "+31"),
+        new("Nigeria", "+234"),
+        new("Norway", "+47"),
+        new("Pakistan", "+92"),
+        new("Philippines", "+63"),
+        new("Portugal", "+351"),
+        new("Rwanda", "+250"),
+        new("Saudi Arabia", "+966"),
+        new("Singapore", "+65"),
+        new("Spain", "+34"),
+        new("South Africa", "+27"),
+        new("Sweden", "+46"),
+        new("Switzerland", "+41"),
+        new("Tanzania", "+255"),
+        new("Turkey", "+90"),
+        new("Uganda", "+256"),
+        new("United Kingdom", "+44"),
+        new("United States", "+1"),
+        new("United Arab Emirates", "+971"),
+        new("Zambia", "+260"),
+        new("Zimbabwe", "+263")
+    ];
+
+    protected override void OnParametersSet()
+    {
+        application.PetId = PetId;
+
+        if (!string.IsNullOrWhiteSpace(PetId))
+        {
+            var pet = PetService.GetPetById(PetId);
+            if (pet is not null)
+            {
+                application.PetName = pet.Name;
+            }
+        }
+
+        if (IsValidInterest(Interest))
+        {
+            application.InterestType = NormalizeInterest(Interest!);
+        }
+    }
+
+    private void SubmitApplication()
+    {
+        var petName = Uri.EscapeDataString(application.PetName);
+        var interestType = Uri.EscapeDataString(application.InterestType);
+        Navigation.NavigateTo($"/thank-you?petName={petName}&interest={interestType}");
+    }
+
+    private void GoBack()
+    {
+        if (!string.IsNullOrWhiteSpace(application.PetId))
+        {
+            Navigation.NavigateTo($"/pet/{application.PetId}");
+            return;
+        }
+
+        Navigation.NavigateTo("/pets");
+    }
+
+    private static bool IsValidInterest(string? value)
+    {
+        return value is not null &&
+               (value.Equals("adopt", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("foster", StringComparison.OrdinalIgnoreCase) ||
+                value.Equals("sponsor", StringComparison.OrdinalIgnoreCase));
+    }
+
+    private static string NormalizeInterest(string value)
+    {
+        return char.ToUpperInvariant(value[0]) + value[1..].ToLowerInvariant();
+    }
+
+    private sealed record CountryCodeOption(string Name, string Code);
+}

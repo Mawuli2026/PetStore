@@ -43,9 +43,9 @@ else
           <h3>Would you like to help @selectedPet.Name?</h3>
 
           <div class="help-buttons">
-            <button class="help-button" @onclick="GoToApplication">
-              I'd Love To Help!
-            </button>
+            <button class="help-button" @onclick='() => GoToApplication("Adopt")'>Adopt</button>
+            <button class="help-button" @onclick='() => GoToApplication("Foster")'>Foster</button>
+            <button class="help-button" @onclick='() => GoToApplication("Sponsor")'>Sponsor</button>
           </div>
         </div>
       </Authorized>
@@ -59,9 +59,17 @@ else
   public required string id { get; set; }
 
   private Pet? selectedPet;
-  void GoToApplication()
+  void GoToApplication(string interestType)
   {
-    Navigation.NavigateTo("/application");
+    if (selectedPet is null)
+    {
+      Navigation.NavigateTo("/application");
+      return;
+    }
+
+    var interest = Uri.EscapeDataString(interestType);
+    var petId = Uri.EscapeDataString(selectedPet.Id ?? string.Empty);
+    Navigation.NavigateTo($"/application?petId={petId}&interest={interest}");
   }
 
   protected override void OnParametersSet()

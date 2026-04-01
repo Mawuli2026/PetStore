@@ -1,0 +1,24 @@
+@page "/thank-you"
+
+<PageTitle>Thank You</PageTitle>
+
+<section class="thank-you-page">
+    <div class="thank-you-card">
+        <h1>Thank you!</h1>
+        <p>@Message</p>
+        <a href="/pets" class="signin-button">Back to Pets</a>
+    </div>
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "petName")]
+    public string? PetName { get; set; }
+
+    [SupplyParameterFromQuery(Name = "interest")]
+    public string? Interest { get; set; }
+
+    private string Message =>
+        string.IsNullOrWhiteSpace(PetName) || string.IsNullOrWhiteSpace(Interest)
+            ? "We have received your request and will be in touch soon."
+            : $"We have received your {Interest.ToLowerInvariant()} request for {PetName}. We'll be in touch soon.";
+}
